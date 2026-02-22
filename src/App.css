@@ -1,38 +1,101 @@
-.App {
+body {
+  margin: 0;
+  font-family: "Segoe UI", Arial, sans-serif;
+  background: linear-gradient(135deg, #eef2ff, #f8fafc);
+  color: #1f2937;
+}
+
+.nav {
+  display: flex;
+  justify-content: center;
+  gap: 35px;
+  padding: 16px;
+  background: linear-gradient(90deg, #6366f1, #8b5cf6);
+  box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+}
+
+.nav a {
+  text-decoration: none;
+  color: #f1f5f9;
+  font-weight: 600;
+  font-size: 15px;
+  padding: 4px 6px;
+  border-radius: 4px;
+  transition: color 0.25s ease, background 0.25s ease;
+}
+
+.nav a:hover {
+  background: rgba(255,255,255,0.15);
+}
+
+.nav a.active {
+  background: rgba(255,255,255,0.25);
+}
+
+.container {
+  width: 470px;
+  margin: 50px auto;
   text-align: center;
 }
 
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
+.container h1 {
+  margin-bottom: 18px;
+  color: #4338ca;
+  letter-spacing: 0.3px;
 }
+.card {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  padding: 15px 18px;
+  margin-top: 14px;
+  border-radius: 12px;
 
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
-}
-
-.App-header {
-  background-color: #282c34;
-  min-height: 100vh;
   display: flex;
-  flex-direction: column;
+  justify-content: space-between;
   align-items: center;
-  justify-content: center;
-  font-size: calc(10px + 2vmin);
+
+  transition: box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.card:hover {
+  border-color: #c7d2fe;
+  box-shadow: 0 6px 14px rgba(99,102,241,0.12);
+}
+
+.student-info h3 {
+  margin: 0;
+  font-size: 18px;
+  color: #111827;
+}
+
+.student-info p {
+  margin: 3px 0 0;
+  font-size: 14px;
+  color: #64748b;
+}
+
+button {
+  padding: 7px 14px;
+  border-radius: 7px;
+  border: none;
+  background: linear-gradient(135deg, #6366f1, #8b5cf6);
   color: white;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.25s ease, transform 0.15s ease;
 }
 
-.App-link {
-  color: #61dafb;
+button:hover {
+  background: linear-gradient(135deg, #4f46e5, #7c3aed);
 }
 
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
+button:active {
+  transform: scale(0.96);
+}
+
+.empty {
+  margin-top: 24px;
+  color: #64748b;
+  font-style: italic;
 }

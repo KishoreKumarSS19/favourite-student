@@ -1,24 +1,36 @@
-import logo from './logo.svg';
-import './App.css';
+import React from "react";
+import { Routes, Route, NavLink } from "react-router-dom";
+import StudentList from "./pages/StudentList";
+import FavouriteStudents from "./pages/FavouriteStudents";
+import { StudentProvider } from "./context/StudentContext";
+import "./App.css";
 
 function App() {
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
+    <StudentProvider>
+
+      <nav className="nav">
+        <NavLink
+          to="/"
+          className={({ isActive }) => isActive ? "nav-link active" : "nav-link"}
         >
-          Learn React
-        </a>
-      </header>
-    </div>
+          Students
+        </NavLink>
+
+        <NavLink
+          to="/favourites"
+          className={({ isActive }) => isActive ? "nav-link active" : "nav-link"}
+        >
+          Favourites
+        </NavLink>
+      </nav>
+
+      <Routes>
+        <Route path="/" element={<StudentList />} />
+        <Route path="/favourites" element={<FavouriteStudents />} />
+      </Routes>
+
+    </StudentProvider>
   );
 }
 
